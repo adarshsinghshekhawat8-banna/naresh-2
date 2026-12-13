@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>🎓 BCA Learning Hub</h1>
+        <p>Learn • Practice • Play • Improve</p>
+    </div>
+
+    <button onclick="toggleTheme()">🌙 Theme</button>
+</header>
+
+<div class="dashboard">
+    <div class="stat">
+        <h3 id="xp">0</h3>
+        <p>Total XP</p>
+    </div>
+
+    <div class="stat">
+        <h3 id="level">1</h3>
+        <p>Your Level</p>
+    </div>
+
+    <div class="stat">
+        <h3 id="completed">0</h3>
+        <p>Completed Topics</p>
+    </div>
+
+    <div class="stat">
+        <h3 id="accuracy">0%</h3>
+        <p>Quiz Accuracy</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>📚 Menu</h2>
+
+        <button onclick="showSubjects()">All Subjects</button>
+        <button onclick="showProgress()">My Progress</button>
+        <button onclick="showPage('home')">Home</button>
+    </aside>
+
+    <main class="main">
+
+        <section id="home" class="page">
+            <h2>Welcome to BCA Learning Hub</h2>
+
+            <p>
+                Learn every subject step by step.
+                Read notes, practice questions and improve your knowledge.
+            </p>
+
+            <h2>📚 Select Your Subject</h2>
+
+            <div id="subjects" class="grid"></div>
+        </section>
+
+        <section id="topics" class="page hidden">
+            <button onclick="showSubjects()">⬅ Back to Subjects</button>
+            <h2 id="subjectTitle"></h2>
+            <div id="topicList" class="grid"></div>
+        </section>
+
+        <section id="study" class="page hidden">
+            <button onclick="backToTopics()">⬅ Back to Topics</button>
+
+            <h2 id="topicTitle"></h2>
+
+            <div class="tabs">
+                <button onclick="showStudyTab('notes')">📖 Notes</button>
+                <button onclick="showStudyTab('mcq')">MCQs (20)</button>
+                <button onclick="showStudyTab('short')">Short (10)</button>
+                <button onclick="showStudyTab('medium')">Medium (5)</button>
+                <button onclick="showStudyTab('long')">Long (5)</button>
+            </div>
+
+            <div id="studyContent"></div>
+
+            <button class="complete-btn" onclick="completeTopic()">
+                ✅ Mark Topic Completed
+            </button>
+        </section>
+
+        <section id="quiz" class="page hidden">
+            <button onclick="backToStudy()">⬅ Back to Topic</button>
+
+            <h2>🧠 MCQ Practice</h2>
+
+            <div id="quizContent"></div>
+        </section>
+
+        <section id="progress" class="page hidden">
+            <h2>📊 Your Learning Progress</h2>
+            <div id="progressContent"></div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
